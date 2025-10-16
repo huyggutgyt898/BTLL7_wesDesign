@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kiểm tra Form bằng jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            width: 400px;
+            margin: 50px auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 5px;
+            margin-top: 3px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Thông tin cá nhân</h2>
+
+    <form id="userForm">
+        <label>Giới tính:</label>
+        <input type="radio" name="gender" value="male"> Nam
+        <input type="radio" name="gender" value="female"> Nữ
+
+        <label>Email:</label>
+        <input type="text" id="email">
+
+        <label>Ngày sinh (dd/mm/yyyy):</label>
+        <input type="text" id="birthday">
+
+        <label>Zip code (5 chữ số):</label>
+        <input type="text" id="zip">
+
+        <label>Chọn quốc gia:</label>
+        <select id="country">
+            <option value="">-- Chọn quốc gia --</option>
+            <option>Việt Nam</option>
+            <option>Mỹ</option>
+            <option>Nhật Bản</option>
+        </select>
+
+        <div style="margin-top: 15px;">
+            <button type="button" id="clear">Clear</button>
+            <button type="button" id="finish">Finish</button>
+        </div>
+
+        <p id="errorMsg" class="error"></p>
+    </form>
+
+    <script>
+        $(document).ready(function() {
+            $("#clear").click(function() {
+                $("#userForm")[0].reset();
+                $("#errorMsg").text("");
+            });
+
+            $("#finish").click(function() {
+                let gender = $("input[name='gender']:checked").val();
+                let email = $("#email").val().trim();
+                let birthday = $("#birthday").val().trim();
+                let zip = $("#zip").val().trim();
+                let country = $("#country").val();
+
+                // Kiểm tra rỗng
+                if (!gender || !email || !birthday || !zip || country === "") {
+                    $("#errorMsg").text("Vui lòng nhập đầy đủ thông tin!");
+                    return;
+                }
+
+                // Kiểm tra email hợp lệ
+                let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    $("#errorMsg").text("Email không hợp lệ!");
+                    return;
+                }
+
+                // Kiểm tra ngày sinh
+                let datePattern = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+                let match = birthday.match(datePattern);
+                if (!match) {
+                    $("#errorMsg").text("Ngày sinh không đúng định dạng dd/mm/yyyy!");
+                    return;
+                }
+
+                let day = parseInt(match[1]), month = parseInt(match[2]), year = parseInt(match[3]);
+                let currentYear = new Date().getFullYear();
+                if (month < 1 || month > 12 || year > currentYear) {
+                    $("#errorMsg").text("Ngày sinh không hợp lệ!");
+                    return;
+                }
+
+                // Kiểm tra Zip code
+                if (!/^\d{5}$/.test(zip)) {
+                    $("#errorMsg").text("Zip code phải gồm 5 chữ số!");
+                    return;
+                }
+
+                $("#errorMsg").css("color", "green").text("Dữ liệu hợp lệ!");
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Count and display items of a dropdown list</title>
+    <style>
+        body {
+            margin: 30px;
+            font-family: Arial, sans-serif;
+        }
+
+        select {
+            padding: 5px;
+            font-size: 16px;
+        }
+
+        input[type="button"] {
+            margin-left: 10px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+
+    <!-- Thư viện jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+    <form>
+        <label for="mySelect">Select your favorite color:</label>
+        <select id="mySelect">
+            <option>Red</option>
+            <option>Green</option>
+            <option>Blue</option>
+            <option>Orange</option>
+            <option>White</option>
+        </select>
+
+        <input type="button" id="btnCount" value="Count and Output all items">
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        $(document).ready(function() {
+            $("#btnCount").click(function() {
+                // Lấy danh sách tất cả các option
+                let options = $("#mySelect option");
+                let count = options.length;
+
+                // Tạo chuỗi liệt kê các mục
+                let list = "Danh sách các mục trong dropdown:\n";
+                options.each(function(index, element) {
+                    list += (index + 1) + ". " + $(element).text() + "\n";
+                });
+
+                // Hiển thị thông báo
+                alert("Tổng số mục: " + count + "\n\n" + list);
+
+                // In ra dưới trang (nếu muốn hiển thị thay vì alert)
+                $("#result").html("Tổng số mục: <b>" + count + "</b><br>" + list.replace(/\n/g, "<br>"));
+            });
+        });
+    </script>
+
+</body>
+</html>

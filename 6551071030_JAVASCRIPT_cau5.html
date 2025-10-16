@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Display a random image</title>
+    <style>
+        body {
+            margin: 30px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        img {
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+
+    <!-- Nhúng thư viện jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+    <h2>Hiển thị ngẫu nhiên một hình ảnh</h2>
+
+    <button id="showImage">Show Image</button>
+    <br>
+    <img id="randomImage" src="./Image/chicken.jpg" alt="Image will appear here" width="300" height="200" style="display:none;">
+
+    <script>
+        $(document).ready(function() {
+            // Danh sách các ảnh
+            const images = [
+                {
+                    url: "https://dantri.com.vn/ban-doc/thu-vi-hinh-anh-cua-chu-lon-trong-cac-nen-van-hoa-tren-the-gioi-20190130113800647.htm",
+                    width: 240,
+                    height: 160
+                },
+                {
+                    url: "https://fptshop.com.vn/tin-tuc/danh-gia/meme-con-meo-168364",
+                    width: 320,
+                    height: 195
+                },
+                {
+                    url: "https://giaophanthanhhoa.net/suy-niem/hinh-anh-con-chim-bo-cau-24889.html",
+                    width: 500,
+                    height: 343
+                }
+            ];
+
+            // Khi nhấn nút "Show Image"
+            $("#showImage").click(function() {
+                // Lấy ngẫu nhiên 1 ảnh trong mảng
+                const randomIndex = Math.floor(Math.random() * images.length);
+                const randomImg = images[randomIndex];
+
+                // Hiển thị ảnh ra trang web
+                $("#randomImage")
+                    .attr("src", randomImg.url)
+                    .attr("width", randomImg.width)
+                    .attr("height", randomImg.height)
+                    .fadeIn(500); // hiệu ứng hiển thị mượt
+            });
+        });
+    </script>
+
+</body>
+</html>

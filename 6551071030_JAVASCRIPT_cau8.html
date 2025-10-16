@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Máy tính đơn giản bằng jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        input {
+            width: 60px;
+            text-align: center;
+            margin: 5px;
+        }
+
+        button {
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            margin: 2px;
+            cursor: pointer;
+        }
+
+        #result {
+            width: 100px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Máy tính đơn giản với jQuery</h2>
+
+    <input type="number" id="num1" placeholder="Số 1">
+    <br><br>
+
+    <button class="op" data-op="+">+</button>
+    <button class="op" data-op="-">−</button>
+    <button class="op" data-op="*">×</button>
+    <button class="op" data-op="/">÷</button>
+    <br><br>
+
+    <input type="number" id="num2" placeholder="Số 2">
+    <br><br>
+
+    <label>=</label>
+    <input type="text" id="result" readonly>
+
+    <script>
+        $(document).ready(function () {
+            $(".op").click(function () {
+                let n1 = parseFloat($("#num1").val());
+                let n2 = parseFloat($("#num2").val());
+                let op = $(this).data("op");
+                let result;
+
+                if (isNaN(n1) || isNaN(n2)) {
+                    alert("Vui lòng nhập đủ hai số!");
+                    return;
+                }
+
+                switch (op) {
+                    case '+': result = n1 + n2; break;
+                    case '-': result = n1 - n2; break;
+                    case '*': result = n1 * n2; break;
+                    case '/':
+                        if (n2 === 0) {
+                            alert("Không thể chia cho 0!");
+                            return;
+                        }
+                        result = n1 / n2;
+                        break;
+                }
+
+                $("#result").val(result);
+            });
+        });
+    </script>
+</body>
+</html>

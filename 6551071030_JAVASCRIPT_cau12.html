@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Câu 12</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div>
+        <label>Passport: </label>
+        <input type="radio" name="passport" value="yes"> Yes
+        <input type="radio" name="passport" value="no"> No
+        <div id="passportInfo" style="display: none; margin-top: 10px;">
+            <input type="text" placeholder="Nhập thông tin passport">
+        </div>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <label>Credit Card: </label>
+        <input type="radio" name="creditcard" value="yes"> Yes
+        <input type="radio" name="creditcard" value="no"> No
+        <div id="creditCardInfo" style="display: none; margin-top: 10px;">
+            <input type="text" placeholder="Nhập thông tin credit card">
+        </div>
+    </div>
+
+    <script>
+    $(document).ready(function() {
+        // Xử lý passport
+        $('input[name="passport"]').change(function() {
+            if ($(this).val() === 'yes') {
+                $('#passportInfo').show();
+            } else {
+                $('#passportInfo').hide();
+            }
+        });
+
+        // Xử lý credit card
+        $('input[name="creditcard"]').change(function() {
+            if ($(this).val() === 'yes') {
+                $('#creditCardInfo').show();
+            } else {
+                $('#creditCardInfo').hide();
+            }
+        });
+    });
+    </script>
+</body>
+</html>

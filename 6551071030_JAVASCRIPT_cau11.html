@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Câu 11</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <input type="file" id="fileUpload">
+    <div id="fileInfo"></div>
+
+    <script>
+    $(document).ready(function() {
+        $('#fileUpload').change(function() {
+            var fileName = $(this).val().split('\\').pop();
+            var fileExtension = fileName.split('.').pop();
+            var fileNameWithoutExtension = fileName.replace('.' + fileExtension, '');
+            
+            $('#fileInfo').html(
+                'Tên file: ' + fileNameWithoutExtension + '<br>' +
+                'Phần mở rộng: ' + fileExtension
+            );
+        });
+    });
+    </script>
+</body>
+</html>
